@@ -1,12 +1,29 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
+import type { IconType } from "react-icons";
+import { TbBrandGithub, TbBriefcase, TbBulb, TbLayoutGrid, TbStack2, TbUser } from "react-icons/tb";
 
-/** "01 CHAPTER · ABOUT ME" eyebrow used at the top of each section. */
+const CHAPTER_ICONS: Record<string, IconType> = {
+  "01": TbUser,
+  "02": TbBriefcase,
+  "03": TbStack2,
+  "04": TbLayoutGrid,
+  "05": TbBulb,
+  "06": TbBrandGithub,
+};
+
+/** Section eyebrow: a small icon tile, a crimson rule, and "01 / ABOUT ME". */
 export function Chapter({ no, label, className = "" }: { no: string; label: string; className?: string }) {
+  const Icon = CHAPTER_ICONS[no] ?? TbUser;
   return (
-    <p className={`font-mono text-xs tracking-[0.14em] text-dim uppercase ${className}`}>
-      <span className="mr-3.5 align-[-6px] font-display text-[44px] tracking-normal text-crimson">{no}</span>
-      Chapter · {label}
+    <p className={`flex items-center gap-3.5 font-mono text-xs tracking-[0.14em] text-dim uppercase ${className}`}>
+      <span aria-hidden="true" className="grid size-9 place-items-center rounded-lg border border-line-strong bg-panel text-crimson">
+        <Icon size={17} />
+      </span>
+      <span aria-hidden="true" className="h-px w-10 bg-crimson" />
+      <span className="text-fg">{no}</span>
+      <span aria-hidden="true">/</span>
+      {label}
     </p>
   );
 }

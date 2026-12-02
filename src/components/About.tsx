@@ -26,8 +26,10 @@ export default function About() {
             alt={profile.photos.about.alt}
             fill
             sizes="(min-width: 1024px) 520px, 100vw"
-            className="object-cover object-[55%_62%] contrast-105 grayscale-[.85] transition-[filter,transform] duration-700 hover:scale-[1.02] hover:grayscale-0"
+            className="origin-[57%_62%] scale-[1.55] object-cover object-[50%_45%] contrast-105 brightness-[.8] grayscale-[.8] transition-[filter,transform] duration-700 hover:scale-[1.6] hover:brightness-100 hover:grayscale-0"
           />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(7,7,8,.15)_0%,rgba(7,7,8,0)_40%,rgba(7,7,8,.75)_100%)]" />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-crimson/[.07] mix-blend-color" />
           <p className="absolute bottom-4 left-4 inline-flex items-center gap-2.5 rounded-full bg-ink/80 px-4 py-2.5 font-mono text-[11px] tracking-[0.1em] text-fg uppercase backdrop-blur">
             <span className="size-1.5 rounded-full bg-crimson" />
             {profile.photos.about.caption}

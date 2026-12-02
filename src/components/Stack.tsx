@@ -1,4 +1,5 @@
 import { stack } from "@/content/stack";
+import StackTooltip from "./StackTooltip";
 import SplitHeading from "./SplitHeading";
 import Reveal from "./Reveal";
 import InfiniteSpiral from "./InfiniteSpiral";
@@ -34,7 +35,7 @@ export function Spiral() {
     id: t.name,
     label: t.name,
     node: (
-      <div className="flex size-full flex-col items-center justify-center gap-2.5">
+      <div data-tech={t.name} data-note={t.note} className="flex size-full flex-col items-center justify-center gap-2.5">
         <TechIcon icon={t.icon} color={t.color} />
         <span className="text-xs tracking-[0.02em] whitespace-nowrap text-fg/80">{t.name}</span>
       </div>
@@ -53,7 +54,7 @@ export function Spiral() {
   };
 
   return (
-    <div className="stack-spiral relative mt-24 h-[560px] sm:h-[760px]">
+    <StackTooltip className="stack-spiral relative mt-24 h-[560px] sm:h-[760px]">
       {/* The component takes pixel sizes, so phones get a smaller, tighter helix. */}
       <div className="absolute inset-0 sm:hidden">
         <InfiniteSpiral {...common} radius={105} cardWidth={84} cardHeight={84} verticalSpacing={62} perspective={900} cardRadius={18} />
@@ -61,6 +62,6 @@ export function Spiral() {
       <div className="absolute inset-0 hidden sm:block">
         <InfiniteSpiral {...common} radius={270} cardWidth={112} cardHeight={112} verticalSpacing={74} perspective={1300} cardRadius={22} />
       </div>
-    </div>
+    </StackTooltip>
   );
 }
