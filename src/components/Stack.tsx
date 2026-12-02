@@ -1,6 +1,6 @@
-import type { CSSProperties } from "react";
 import { stack } from "@/content/stack";
 import Reveal from "./Reveal";
+import InfiniteSpiral from "./InfiniteSpiral";
 import TechIcon from "./TechIcon";
 import { Chapter } from "./ui";
 
@@ -27,36 +27,37 @@ export function StackHeader() {
 }
 
 export function Spiral() {
-  const n = stack.length;
-  return (
-    <>
-      <div className="relative mt-24 h-[560px] sm:h-[760px]">
-        <div
-          aria-hidden="true"
-          className="helix-stage absolute inset-0 z-[1] flex items-center justify-center [perspective:1300px] [--r:180px] sm:[--r:270px]"
-        >
-          <div className="scale-[.58] [transform-style:preserve-3d] sm:scale-100">
-          <div className="[transform:rotateZ(-22deg)_rotateX(8deg)] [transform-style:preserve-3d]">
-            <div className="helix relative size-0 [transform-style:preserve-3d]">
-              {stack.map((t, i) => (
-                <div
-                  key={t.name}
-                  className="absolute -top-14 -left-14 flex size-28 flex-col items-center justify-center gap-2.5 rounded-[22px] border border-line-strong bg-[#101114]"
-                  style={
-                    {
-                      transform: `rotateY(${i * 40}deg) translateZ(var(--r)) translateY(${(i - n / 2) * 30}px)`,
-                    } as CSSProperties
-                  }
-                >
-                  <TechIcon icon={t.icon} color={t.color} />
-                  <span className="text-xs tracking-[0.02em] whitespace-nowrap text-fg/80">{t.name}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-          </div>
-        </div>
+  const items = stack.map((t) => ({
+    id: t.name,
+    label: t.name,
+    node: (
+      <div className="flex size-full flex-col items-center justify-center gap-2.5">
+        <TechIcon icon={t.icon} color={t.color} />
+        <span className="text-xs tracking-[0.02em] whitespace-nowrap text-fg/80">{t.name}</span>
       </div>
-    </>
+    ),
+  }));
+
+  const common = {
+    items,
+    animationMode: "all" as const,
+    speed: 0.45,
+    cardsPerTurn: 8,
+    centerScale: 1.15,
+    edgeFade: 0.34,
+    edgeBlur: 5,
+    pauseOnHover: true,
+  };
+
+  return (
+    <div className="stack-spiral relative mt-24 h-[560px] sm:h-[760px]">
+      {/* The component takes pixel sizes, so phones get a smaller, tighter helix. */}
+      <div className="absolute inset-0 sm:hidden">
+        <InfiniteSpiral {...common} radius={105} cardWidth={84} cardHeight={84} verticalSpacing={62} perspective={900} cardRadius={18} />
+      </div>
+      <div className="absolute inset-0 hidden sm:block">
+        <InfiniteSpiral {...common} radius={270} cardWidth={112} cardHeight={112} verticalSpacing={74} perspective={1300} cardRadius={22} />
+      </div>
+    </div>
   );
 }

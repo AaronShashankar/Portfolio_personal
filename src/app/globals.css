@@ -86,10 +86,20 @@ html[data-intro="skip"] .loader { display: none; }
 .pulse-go { animation: pulse-go 2.2s ease-out infinite; }
 .pulse-red { animation: pulse-red 2.2s ease-out infinite; }
 
-/* ---------- Stack spiral ---------- */
-@keyframes helix { from { transform: rotateY(0); } to { transform: rotateY(360deg); } }
-.helix { animation: helix 28s linear infinite; }
-.helix-stage:hover .helix { animation-play-state: paused; }
+/* ---------- Stack spiral (React Bits InfiniteSpiral) ---------- */
+/* The component sets touch-action: pan-x for dragging; let vertical swipes still scroll the page. */
+.stack-spiral .infinite-spiral {
+  touch-action: pan-y !important;
+  background: transparent;
+  /* Cards drift in and out softly instead of being cut by the box edge. */
+  mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+}
+.stack-spiral .infinite-spiral__item {
+  border-color: var(--color-line-strong);
+  background: #101114;
+  box-shadow: none;
+  color: var(--color-fg);
+}
 
 /* ---------- Case study body ---------- */
 .case-body h2 { margin: 3rem 0 1rem; font-size: 1.75rem; font-weight: 500; letter-spacing: -0.02em; color: var(--color-fg); }
