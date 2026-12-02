@@ -1,6 +1,7 @@
 export type Experience = {
   role: string;
   company: string;
+  companyUrl?: string;
   start: string;
   end: string | null; // null = "Now"
   product: string;
@@ -11,7 +12,8 @@ export type Experience = {
 export const experience: Experience[] = [
   {
     role: "Full-stack developer",
-    company: "[COMPANY NAME]", // TODO: your employer's name
+    company: "Top Tech Giants",
+    companyUrl: "https://www.toptechgiants.com/",
     start: "2025",
     end: null,
     product: "Chat application — web, iOS and Android",

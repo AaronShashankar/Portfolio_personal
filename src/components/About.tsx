@@ -7,9 +7,23 @@ import { Chapter, PillLink } from "./ui";
 
 export default function About() {
   const current = experience.find((e) => e.end === null);
+  const currentValue = current ? (
+    <>
+      {current.companyUrl ? (
+        <a href={current.companyUrl} target="_blank" rel="noreferrer" className="transition-colors hover:text-crimson">
+          {current.company} ↗
+        </a>
+      ) : (
+        current.company
+      )}{" "}
+      · since {current.start}
+    </>
+  ) : (
+    "Open to opportunities"
+  );
   const facts = [
     { label: "Role", value: profile.role },
-    { label: "Currently", value: current ? `${current.company} · since ${current.start}` : "Open to opportunities" },
+    { label: "Currently", value: currentValue },
     { label: "Based in", value: `${profile.location} · ${profile.timezone}` },
     { label: "Email", value: profile.email, href: `mailto:${profile.email}` },
   ];
@@ -44,7 +58,7 @@ export default function About() {
               className="font-display text-[clamp(52px,6vw,88px)] leading-[0.95] font-normal uppercase"
             />
             <p className="mt-5 text-xl text-fg">
-              {profile.name} — a {profile.role.toLowerCase()} from {profile.location}.
+              {profile.name}, a {profile.role.toLowerCase()} from {profile.location}.
             </p>
             {profile.bio.map((p) => (
               <p key={p} className="mt-6 text-lg leading-[1.65] text-muted">

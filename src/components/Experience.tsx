@@ -29,7 +29,18 @@ export default function Experience() {
           <Reveal delay={0.1} className="min-w-0 flex-[999_1_560px] rounded-3xl border border-line bg-ink p-7 sm:p-10">
             <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
               <h3 className="text-[32px] font-medium tracking-[-0.02em]">{job.role}</h3>
-              <span className="font-mono text-[13px] text-dim">{job.company}</span>
+              {job.companyUrl ? (
+                <a
+                  href={job.companyUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-mono text-[13px] text-dim underline decoration-line-strong underline-offset-4 transition-colors hover:text-crimson hover:decoration-crimson"
+                >
+                  {job.company} ↗
+                </a>
+              ) : (
+                <span className="font-mono text-[13px] text-dim">{job.company}</span>
+              )}
             </div>
             <p className="mt-2.5 text-muted">{job.product}</p>
 
