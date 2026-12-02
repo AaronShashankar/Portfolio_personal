@@ -4,7 +4,8 @@ import { Chapter } from "./ui";
 
 export default function Experience() {
   return (
-    <section id="experience" className="mx-auto max-w-[1360px] px-6 pt-10 pb-40 sm:px-10">
+    <section id="experience" className="border-b border-line bg-panel">
+     <div className="mx-auto max-w-[1360px] px-6 pt-28 pb-40 sm:px-10">
       <Reveal>
         <Chapter no="02" label="Experience" />
       </Reveal>
@@ -25,7 +26,7 @@ export default function Experience() {
             )}
           </Reveal>
 
-          <Reveal delay={0.1} className="min-w-0 flex-[999_1_560px] rounded-3xl border border-line bg-panel p-7 sm:p-10">
+          <Reveal delay={0.1} className="min-w-0 flex-[999_1_560px] rounded-3xl border border-line bg-ink p-7 sm:p-10">
             <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
               <h3 className="text-[32px] font-medium tracking-[-0.02em]">{job.role}</h3>
               <span className="font-mono text-[13px] text-dim">{job.company}</span>
@@ -56,6 +57,7 @@ export default function Experience() {
           </Reveal>
         </div>
       ))}
+     </div>
     </section>
   );
 }

@@ -1,4 +1,5 @@
 import { reasons, reasonsIntro } from "@/content/reasons";
+import SplitHeading from "./SplitHeading";
 import Reveal from "./Reveal";
 import { Chapter } from "./ui";
 
@@ -8,11 +9,11 @@ export default function WhyMe() {
       <div className="flex flex-wrap gap-x-18 gap-y-12">
         <Reveal className="max-w-[440px] flex-[1_1_320px]">
           <Chapter no="05" label="Why me" />
-          <h2 className="mt-6 font-display text-[clamp(72px,9vw,148px)] leading-[0.88] font-normal uppercase">
-            Why
-            <br />
-            me<span className="text-crimson">?</span>
-          </h2>
+          <SplitHeading
+            text={"Why\nme"}
+            accent="?"
+            className="mt-6 font-display text-[clamp(72px,9vw,148px)] leading-[0.88] font-normal uppercase"
+          />
           <p className="mt-7 text-lg leading-relaxed text-muted">{reasonsIntro}</p>
         </Reveal>
 

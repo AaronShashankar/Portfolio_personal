@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { profile } from "@/content/profile";
 import { experience } from "@/content/experience";
+import SplitHeading from "./SplitHeading";
 import Reveal from "./Reveal";
 import { Chapter, PillLink } from "./ui";
 
@@ -35,9 +36,11 @@ export default function About() {
 
         <Reveal delay={0.1} className="flex min-w-0 flex-[1.3_1_440px] flex-col justify-between gap-10">
           <div>
-            <h2 className="font-display text-[clamp(52px,6vw,88px)] leading-[0.95] font-normal uppercase">
-              Hi, I’m {profile.shortName}<span className="text-crimson">.</span>
-            </h2>
+            <SplitHeading
+              text={`Hi, I’m ${profile.shortName}`}
+              accent="."
+              className="font-display text-[clamp(52px,6vw,88px)] leading-[0.95] font-normal uppercase"
+            />
             <p className="mt-5 text-xl text-fg">
               {profile.name} — a {profile.role.toLowerCase()} from {profile.location}.
             </p>

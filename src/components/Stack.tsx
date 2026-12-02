@@ -1,4 +1,5 @@
 import { stack } from "@/content/stack";
+import SplitHeading from "./SplitHeading";
 import Reveal from "./Reveal";
 import InfiniteSpiral from "./InfiniteSpiral";
 import TechIcon from "./TechIcon";
@@ -9,9 +10,11 @@ export function StackHeader() {
     <section id="stack" className="relative border-t border-line pt-36" aria-labelledby="stack-title">
       <Reveal className="relative z-10 mx-auto max-w-[1360px] px-6 text-center sm:px-10">
         <Chapter no="03" label="The stack" />
-        <h2 id="stack-title" className="mt-5 font-display text-[clamp(52px,6vw,88px)] leading-[0.95] font-normal uppercase">
-          The stack
-        </h2>
+        <SplitHeading
+          id="stack-title"
+          text="The stack"
+          className="mt-5 font-display text-[clamp(52px,6vw,88px)] leading-[0.95] font-normal uppercase"
+        />
         <p className="mx-auto mt-5 max-w-[560px] text-lg text-muted">Tools I reach for, from the database to the device.</p>
       </Reveal>
 

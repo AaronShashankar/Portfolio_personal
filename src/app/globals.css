@@ -86,6 +86,11 @@ html[data-intro="skip"] .loader { display: none; }
 .pulse-go { animation: pulse-go 2.2s ease-out infinite; }
 .pulse-red { animation: pulse-red 2.2s ease-out infinite; }
 
+/* ---------- Marquee ---------- */
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee-track { animation: marquee 60s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
 /* ---------- Stack spiral (React Bits InfiniteSpiral) ---------- */
 /* The component sets touch-action: pan-x for dragging; let vertical swipes still scroll the page. */
 .stack-spiral .infinite-spiral {

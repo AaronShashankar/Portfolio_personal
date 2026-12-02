@@ -1,4 +1,5 @@
 import Hero from "@/components/Hero";
+import Marquee from "@/components/Marquee";
 import About from "@/components/About";
 import Experience from "@/components/Experience";
 import { StackHeader, Spiral } from "@/components/Stack";
@@ -12,6 +13,7 @@ export default function Home() {
     <>
       <main className="overflow-x-clip">
         <Hero />
+        <Marquee />
         <About />
         <Experience />
         <StackHeader />

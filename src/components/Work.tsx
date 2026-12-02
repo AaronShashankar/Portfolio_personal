@@ -1,6 +1,7 @@
 import { getProjects } from "@/lib/projects";
 import ProjectCarousel from "./ProjectCarousel";
 import { LaserSurface } from "./LaserStage";
+import SplitHeading from "./SplitHeading";
 import { Chapter } from "./ui";
 
 export default function Work() {
@@ -21,7 +22,10 @@ export default function Work() {
         <div className="relative flex flex-wrap items-end justify-between gap-6">
           <div>
             <Chapter no="04" label="Selected work" />
-            <h2 className="mt-5 font-display text-[clamp(52px,6vw,88px)] leading-[0.95] font-normal uppercase">The work</h2>
+            <SplitHeading
+              text="The work"
+              className="mt-5 font-display text-[clamp(52px,6vw,88px)] leading-[0.95] font-normal uppercase"
+            />
           </div>
           <p className="max-w-[400px] leading-relaxed text-muted">
             Projects I’ve designed and built end to end. Use the arrows, your keyboard, or swipe to move through them.
