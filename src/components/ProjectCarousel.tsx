@@ -49,7 +49,7 @@ export default function ProjectCarousel({ projects }: { projects: Card[] }) {
                 transform: active
                   ? "translateX(-50%) scale(1)"
                   : `translateX(calc(-50% + ${off * 108}%)) rotateY(${off * -28}deg) scale(.84)`,
-                opacity: active ? 1 : 0.42,
+                opacity: active ? 1 : 0.65,
                 zIndex: active ? 3 : 1,
                 borderColor: active ? "#E8384F" : "#26272B",
               }}
@@ -58,7 +58,7 @@ export default function ProjectCarousel({ projects }: { projects: Card[] }) {
                 <ProjectCover cover={p.cover} />
               </div>
               <div className="px-7 pt-6.5 pb-7">
-                <p className="font-mono text-[11px] tracking-[0.14em] text-crimson uppercase">{p.kind}</p>
+                <p className="font-mono text-[11px] tracking-[0.14em] text-dim uppercase">{p.kind}</p>
                 <h3 className="mt-2.5 text-[28px] font-medium tracking-[-0.02em]">{p.title}</h3>
                 <p className="mt-2.5 text-[15px] leading-relaxed text-muted">{p.summary}</p>
                 <div className="mt-5 flex items-center justify-between gap-3">

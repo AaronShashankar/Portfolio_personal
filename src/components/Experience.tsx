@@ -32,16 +32,17 @@ export default function Experience() {
             </div>
             <p className="mt-2.5 text-muted">{job.product}</p>
 
-            <ol className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <ol className="mt-10 border-t border-line">
               {job.highlights.map((h, i) => (
                 <li
                   key={h.tag}
-                  className="rounded-2xl border border-line bg-card p-5.5 transition-[transform,border-color] duration-300 hover:-translate-y-1.5 hover:border-crimson"
+                  className="group grid grid-cols-[40px_1fr] gap-x-4 gap-y-1 border-b border-line py-6 sm:grid-cols-[48px_150px_1fr]"
                 >
-                  <span className="font-mono text-[11px] tracking-[0.14em] text-crimson uppercase">
-                    {String(i + 1).padStart(2, "0")} · {h.tag}
+                  <span className="font-display text-2xl leading-none text-[#3a3a40] transition-colors group-hover:text-crimson">
+                    {String(i + 1).padStart(2, "0")}
                   </span>
-                  <p className="mt-2.5 text-[15px] leading-relaxed text-[#c9c7c1]">{h.text}</p>
+                  <span className="font-mono text-[11px] tracking-[0.14em] text-dim uppercase sm:pt-1.5">{h.tag}</span>
+                  <p className="col-start-2 text-[16px] leading-relaxed text-[#c9c7c1] sm:col-start-3">{h.text}</p>
                 </li>
               ))}
             </ol>

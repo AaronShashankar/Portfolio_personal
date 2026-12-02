@@ -23,11 +23,12 @@ export default function Stack() {
   const n = stack.length;
   return (
     <section id="stack" className="relative border-t border-line pt-36" aria-labelledby="stack-title">
-      <Reveal className="mx-auto max-w-[1360px] px-6 text-center sm:px-10">
+      <Reveal className="relative z-10 mx-auto max-w-[1360px] px-6 text-center sm:px-10">
         <Chapter no="03" label="The stack" />
-        <h2 id="stack-title" className="mx-auto mt-6 max-w-[760px] text-[clamp(32px,3.4vw,48px)] leading-[1.1] font-medium tracking-[-0.03em]">
-          Tools I reach for, from the database to the device.
+        <h2 id="stack-title" className="mt-5 font-display text-[clamp(52px,6vw,88px)] leading-[0.95] font-normal uppercase">
+          The stack
         </h2>
+        <p className="mx-auto mt-5 max-w-[560px] text-lg text-muted">Tools I reach for, from the database to the device.</p>
       </Reveal>
 
       {/* Screen readers get a plain list; the spiral below is decorative. */}
@@ -37,11 +38,11 @@ export default function Stack() {
         ))}
       </ul>
 
-      <div className="relative mt-10 h-[520px] sm:h-[680px]">
+      <div className="relative mt-24 h-[560px] sm:h-[760px]">
         <Laser />
         <div
           aria-hidden="true"
-          className="helix-stage absolute inset-0 z-[1] flex items-center justify-center [perspective:1300px] [--r:170px] sm:[--r:250px]"
+          className="helix-stage absolute inset-0 z-[1] flex items-center justify-center [perspective:1300px] [--r:180px] sm:[--r:270px]"
         >
           <div className="scale-[.58] [transform-style:preserve-3d] sm:scale-100">
           <div className="[transform:rotateZ(-22deg)_rotateX(8deg)] [transform-style:preserve-3d]">
@@ -49,7 +50,7 @@ export default function Stack() {
               {stack.map((t, i) => (
                 <div
                   key={t.name}
-                  className="absolute -top-12 -left-12 flex size-24 flex-col items-center justify-center gap-2 rounded-[20px] border border-line-strong bg-[#101114]"
+                  className="absolute -top-14 -left-14 flex size-28 flex-col items-center justify-center gap-2.5 rounded-[22px] border border-line-strong bg-[#101114]"
                   style={
                     {
                       transform: `rotateY(${i * 40}deg) translateZ(var(--r)) translateY(${(i - n / 2) * 30}px)`,
@@ -57,7 +58,7 @@ export default function Stack() {
                   }
                 >
                   <TechIcon icon={t.icon} color={t.color} />
-                  <span className="text-[10px] tracking-[0.04em] whitespace-nowrap text-muted">{t.name}</span>
+                  <span className="text-xs tracking-[0.02em] whitespace-nowrap text-fg/80">{t.name}</span>
                 </div>
               ))}
             </div>

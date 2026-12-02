@@ -35,10 +35,12 @@ export default function About() {
 
         <Reveal delay={0.1} className="flex min-w-0 flex-[1.3_1_440px] flex-col justify-between gap-10">
           <div>
-            <h2 className="text-[clamp(34px,3.6vw,54px)] leading-[1.05] font-medium tracking-[-0.03em]">
-              Hi, I’m {profile.name} — a <span className="text-crimson">{profile.role.toLowerCase()}</span> from{" "}
-              {profile.location}.
+            <h2 className="font-display text-[clamp(52px,6vw,88px)] leading-[0.95] font-normal uppercase">
+              Hi, I’m {profile.shortName}<span className="text-crimson">.</span>
             </h2>
+            <p className="mt-5 text-xl text-fg">
+              {profile.name} — a {profile.role.toLowerCase()} from {profile.location}.
+            </p>
             {profile.bio.map((p) => (
               <p key={p} className="mt-6 text-lg leading-[1.65] text-muted">
                 {p}

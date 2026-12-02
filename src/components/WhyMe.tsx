@@ -16,20 +16,22 @@ export default function WhyMe() {
           <p className="mt-7 text-lg leading-relaxed text-muted">{reasonsIntro}</p>
         </Reveal>
 
-        <div className="grid min-w-0 flex-[999_1_560px] grid-cols-1 gap-3.5 sm:grid-cols-2">
+        <ol className="min-w-0 flex-[999_1_560px] border-t border-line">
           {reasons.map((r, i) => (
-            <Reveal key={r.title} delay={i * 0.08}>
-              <div className="flex h-full min-h-[230px] flex-col gap-4.5 rounded-[22px] border border-line bg-panel p-7.5 transition-[transform,border-color] duration-300 hover:-translate-y-1.5 hover:border-crimson">
-                <div className="flex items-center justify-between">
-                  <span className="font-display text-[44px] leading-none text-[#2e2f35]">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="font-mono text-[11px] tracking-[0.14em] text-crimson uppercase">{r.tag}</span>
+            <Reveal key={r.title} delay={i * 0.06}>
+              <li className="group grid grid-cols-[56px_1fr] gap-x-5 border-b border-line py-9 sm:grid-cols-[88px_1fr]">
+                <span className="font-display text-[44px] leading-none text-[#3a3a40] transition-colors duration-300 group-hover:text-crimson sm:text-[64px]">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <span className="font-mono text-[11px] tracking-[0.14em] text-dim uppercase">{r.tag}</span>
+                  <h3 className="mt-2.5 text-[clamp(24px,2.4vw,32px)] leading-tight font-medium tracking-[-0.02em]">{r.title}</h3>
+                  <p className="mt-3 max-w-[520px] text-[16px] leading-relaxed text-muted">{r.text}</p>
                 </div>
-                <h3 className="mt-auto text-2xl font-medium tracking-[-0.02em]">{r.title}</h3>
-                <p className="text-[15px] leading-relaxed text-muted">{r.text}</p>
-              </div>
+              </li>
             </Reveal>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

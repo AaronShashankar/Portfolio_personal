@@ -18,7 +18,7 @@ export default function Footer() {
       <WaveLettering text={waveText} />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_50%_45%,rgba(7,7,8,.92),rgba(7,7,8,.55)_60%,rgba(7,7,8,0))]"
+        className="absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_50%_45%,rgba(7,7,8,.96),rgba(7,7,8,.8)_45%,rgba(7,7,8,0))]"
       />
       <div className="relative mx-auto box-border flex min-h-[760px] max-w-[1360px] flex-col items-center px-6 pt-36 pb-9 text-center sm:px-10">
         <p className="font-mono text-xs tracking-[0.14em] text-dim">HAVE AN IDEA? · नमस्ते</p>
