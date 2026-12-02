@@ -5,6 +5,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Rebuild every morning so the GitHub activity section stays current.
+  schedule:
+    - cron: "17 3 * * *"
 
 permissions:
   contents: read
@@ -30,6 +33,8 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run build
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - uses: actions/configure-pages@v5
 

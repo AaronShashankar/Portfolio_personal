@@ -6,6 +6,7 @@ import { StackHeader, Spiral } from "@/components/Stack";
 import LaserStage from "@/components/LaserStage";
 import Work from "@/components/Work";
 import WhyMe from "@/components/WhyMe";
+import GitHubActivity from "@/components/GitHubActivity";
 import Footer from "@/components/Footer";
 
 export default function Home() {
@@ -22,6 +23,7 @@ export default function Home() {
           <Work />
         </LaserStage>
         <WhyMe />
+        <GitHubActivity />
       </main>
       <Footer />
     </>
