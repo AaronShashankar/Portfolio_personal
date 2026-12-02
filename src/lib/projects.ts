@@ -2,7 +2,9 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 
-export type ProjectCover = "guide" | "shop" | "inventory";
+const COVERS: string[] = ["guide", "shop", "inventory", "dashboard", "board", "chat", "cms", "mobile"];
+
+export type ProjectCover = "guide" | "shop" | "inventory" | "dashboard" | "board" | "chat" | "cms" | "mobile";
 
 export type Project = {
   slug: string;
@@ -36,7 +38,7 @@ function load(): Project[] {
     .map((file) => {
       const { data, content } = matter(fs.readFileSync(path.join(DIR, file), "utf8"));
       const cover = data.cover as ProjectCover;
-      if (!["guide", "shop", "inventory"].includes(cover)) {
+      if (!COVERS.includes(cover)) {
         throw new Error(`Project "${file}" has an unknown cover "${String(data.cover)}".`);
       }
       return {

@@ -27,6 +27,72 @@ export default function ProjectCover({ cover }: { cover: Cover }) {
       </div>
     );
   }
+  if (cover === "dashboard") {
+    return (
+      <div aria-hidden="true" className="absolute inset-5.5 flex flex-col gap-3">
+        <div className="grid grid-cols-3 gap-2.5">
+          {["#1E2025", "#24262B", "#1E2025"].map((c, i) => (
+            <div key={i} className="h-9 rounded-lg" style={{ background: c }} />
+          ))}
+        </div>
+        <svg viewBox="0 0 400 110" preserveAspectRatio="none" className="min-h-0 flex-1 rounded-lg bg-[#1A1B1F]">
+          <path d="M0 90 L50 70 L100 80 L150 40 L200 55 L250 25 L300 45 L350 15 L400 30" fill="none" stroke="#E8384F" strokeWidth="3" strokeLinejoin="round" />
+          <path d="M0 100 L60 92 L120 96 L180 78 L240 84 L300 66 L400 72" fill="none" stroke="#3A3C44" strokeWidth="2" />
+        </svg>
+      </div>
+    );
+  }
+  if (cover === "board") {
+    return (
+      <div aria-hidden="true" className="absolute inset-5.5 grid grid-cols-3 gap-3">
+        {[[3, 1], [2, 2], [1, 0]].map(([n, hot], col) => (
+          <div key={col} className="flex flex-col gap-2 rounded-xl bg-[#1A1B1F] p-2">
+            {Array.from({ length: n }, (_, i) => (
+              <span key={i} className="h-8 rounded-md" style={{ background: hot && i === 0 ? "#E8384F" : "#2A2C32" }} />
+            ))}
+          </div>
+        ))}
+      </div>
+    );
+  }
+  if (cover === "chat") {
+    return (
+      <div aria-hidden="true" className="absolute inset-5.5 flex flex-col justify-center gap-2.5">
+        <span className="h-9 w-[55%] rounded-2xl rounded-bl-sm bg-[#24262B]" />
+        <span className="ml-auto h-9 w-[48%] rounded-2xl rounded-br-sm bg-[#E8384F]" />
+        <span className="h-9 w-[38%] rounded-2xl rounded-bl-sm bg-[#24262B]" />
+        <span className="ml-auto h-9 w-[60%] rounded-2xl rounded-br-sm bg-[#2E3037]" />
+      </div>
+    );
+  }
+  if (cover === "cms") {
+    return (
+      <div aria-hidden="true" className="absolute inset-5.5 flex gap-3">
+        <div className="w-[28%] space-y-2 rounded-xl bg-[#1A1B1F] p-3">
+          {[80, 60, 70, 50].map((w, i) => (
+            <span key={i} className="block h-2 rounded-full" style={{ width: `${w}%`, background: i === 0 ? "#E8384F" : "#2E3037" }} />
+          ))}
+        </div>
+        <div className="flex-1 space-y-2.5 rounded-xl bg-[#1E2025] p-4">
+          <span className="block h-4 w-2/3 rounded bg-[#3A3C44]" />
+          {[100, 94, 98, 70].map((w, i) => (
+            <span key={i} className="block h-2 rounded-full bg-[#2A2C32]" style={{ width: `${w}%` }} />
+          ))}
+        </div>
+      </div>
+    );
+  }
+  if (cover === "mobile") {
+    return (
+      <div aria-hidden="true" className="absolute inset-0 flex items-center justify-center">
+        <div className="flex h-[88%] w-[84px] flex-col items-center gap-3 rounded-[18px] border-2 border-[#3A3C44] bg-[#1A1B1F] p-3 pt-6">
+          <span className="grid size-14 place-items-center rounded-full border-[5px] border-[#2E3037] border-t-[#E8384F]" />
+          <span className="h-2 w-full rounded-full bg-[#2E3037]" />
+          <span className="h-2 w-3/4 rounded-full bg-[#2E3037]" />
+        </div>
+      </div>
+    );
+  }
   return (
     <div aria-hidden="true" className="absolute inset-x-6.5 top-7.5 bottom-6 flex items-end gap-3">
       {[70, 45, 18, 88, 60, 76].map((h, i) => (
