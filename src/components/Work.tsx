@@ -1,5 +1,5 @@
 import { getProjects } from "@/lib/projects";
-import ProjectCarousel from "./ProjectCarousel";
+import ProjectMarquee from "./ProjectMarquee";
 import { LaserSurface } from "./LaserStage";
 import SplitHeading from "./SplitHeading";
 import { Chapter } from "./ui";
@@ -12,7 +12,10 @@ export default function Work() {
     kind: p.kind,
     summary: p.summary,
     stack: p.stack,
-    cover: p.cover,
+    github: p.github,
+    backend: p.backend,
+    live: p.live,
+    metrics: p.metrics,
     order: p.order,
   }));
 
@@ -28,11 +31,11 @@ export default function Work() {
             />
           </div>
           <p className="max-w-[400px] leading-relaxed text-muted">
-            Projects I’ve designed and built end to end. Use the arrows, your keyboard, or swipe to move through them.
+            Projects I’ve designed and built end to end. They drift on their own. Hover to pause, then use the arrows or drag to browse.
           </p>
         </div>
 
-        <ProjectCarousel projects={cards} />
+        <ProjectMarquee projects={cards} />
       </LaserSurface>
     </section>
   );

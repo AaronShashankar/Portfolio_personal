@@ -6,6 +6,8 @@ const COVERS: string[] = ["guide", "shop", "inventory", "dashboard", "board", "c
 
 export type ProjectCover = "guide" | "shop" | "inventory" | "dashboard" | "board" | "chat" | "cms" | "mobile";
 
+export type Metric = { value: string; label: string };
+
 export type Project = {
   slug: string;
   title: string;
@@ -15,6 +17,8 @@ export type Project = {
   github?: string;
   backend?: string;
   live?: string;
+  /** Up to three headline numbers shown on the project card. */
+  metrics: Metric[];
   cover: ProjectCover;
   order: number;
   body: string;
@@ -28,6 +32,20 @@ function required(data: Record<string, unknown>, key: string, file: string): str
     throw new Error(`Project "${file}" is missing "${key}" in its frontmatter.`);
   }
   return value;
+}
+
+function parseMetrics(raw: unknown, file: string): Metric[] {
+  if (raw === undefined) return [];
+  if (!Array.isArray(raw) || raw.length > 3) {
+    throw new Error(`Project "${file}": "metrics" must be a list of at most three { value, label } items.`);
+  }
+  return raw.map((m) => {
+    const { value, label } = (m ?? {}) as Record<string, unknown>;
+    if (value === undefined || typeof label !== "string") {
+      throw new Error(`Project "${file}": each metric needs a "value" and a "label".`);
+    }
+    return { value: String(value), label };
+  });
 }
 
 // Read synchronously: the files are part of the build, so pages stay fully static.
@@ -50,6 +68,7 @@ function load(): Project[] {
         github: data.github || undefined,
         backend: data.backend || undefined,
         live: data.live || undefined,
+        metrics: parseMetrics(data.metrics, file),
         cover,
         order: Number(data.order ?? 99),
         body: content,
