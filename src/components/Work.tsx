@@ -1,6 +1,6 @@
 import { getProjects } from "@/lib/projects";
 import ProjectCarousel from "./ProjectCarousel";
-import { LASER_GAP } from "./Stack";
+import { LaserSurface } from "./LaserStage";
 import { Chapter } from "./ui";
 
 export default function Work() {
@@ -16,15 +16,8 @@ export default function Work() {
   }));
 
   return (
-    <section id="work" className="relative z-[2] mx-auto max-w-[1360px] px-4 sm:px-10" style={{ marginTop: LASER_GAP }}>
-      <div className="relative overflow-hidden rounded-[32px] border border-[#26272b] bg-panel px-5 pt-18 pb-14 sm:px-12">
-        {/* Where the laser lands */}
-        <div
-          aria-hidden="true"
-          className="laser-splash pointer-events-none absolute -top-px left-1/2 h-[260px] w-[760px] -translate-x-1/2 bg-[radial-gradient(ellipse_at_50%_0%,rgba(255,120,140,.55),rgba(232,56,79,.22)_32%,transparent_68%)]"
-        />
-        <div aria-hidden="true" className="absolute inset-x-[15%] -top-px h-px bg-[linear-gradient(90deg,transparent,#ff9aaa,transparent)]" />
-
+    <section id="work" className="relative z-[2] mx-auto mt-16 max-w-[1360px] px-4 sm:px-10">
+      <LaserSurface className="relative overflow-hidden rounded-[32px] border border-[#26272b] bg-panel px-5 pt-18 pb-14 sm:px-12">
         <div className="relative flex flex-wrap items-end justify-between gap-6">
           <div>
             <Chapter no="04" label="Selected work" />
@@ -36,7 +29,7 @@ export default function Work() {
         </div>
 
         <ProjectCarousel projects={cards} />
-      </div>
+      </LaserSurface>
     </section>
   );
 }

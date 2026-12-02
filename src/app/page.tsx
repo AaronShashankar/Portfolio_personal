@@ -1,7 +1,8 @@
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Experience from "@/components/Experience";
-import Stack from "@/components/Stack";
+import { StackHeader, Spiral } from "@/components/Stack";
+import LaserStage from "@/components/LaserStage";
 import Work from "@/components/Work";
 import WhyMe from "@/components/WhyMe";
 import Footer from "@/components/Footer";
@@ -13,8 +14,11 @@ export default function Home() {
         <Hero />
         <About />
         <Experience />
-        <Stack />
-        <Work />
+        <StackHeader />
+        <LaserStage>
+          <Spiral />
+          <Work />
+        </LaserStage>
         <WhyMe />
       </main>
       <Footer />

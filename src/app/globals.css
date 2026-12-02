@@ -91,17 +91,6 @@ html[data-intro="skip"] .loader { display: none; }
 .helix { animation: helix 28s linear infinite; }
 .helix-stage:hover .helix { animation-play-state: paused; }
 
-/* ---------- Laser ---------- */
-@keyframes laser-drop {
-  0% { top: -12%; opacity: 0; }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { top: 100%; opacity: 0; }
-}
-@keyframes flicker { 0%, 100% { opacity: .9; } 45% { opacity: .62; } 55% { opacity: 1; } }
-.laser-drop { animation: laser-drop 1.6s linear infinite; }
-.laser-splash { animation: flicker 2.4s ease-in-out infinite; }
-
 /* ---------- Case study body ---------- */
 .case-body h2 { margin: 3rem 0 1rem; font-size: 1.75rem; font-weight: 500; letter-spacing: -0.02em; color: var(--color-fg); }
 .case-body p { margin: 0 0 1.1rem; font-size: 1.125rem; line-height: 1.7; color: var(--color-muted); }
